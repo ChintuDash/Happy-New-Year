@@ -15,7 +15,7 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   padding: 40px 16px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 35%, #6d28d9 0%, transparent 55%),
+    radial-gradient(ellipse at 50% 30%, #7e22ce 0%, transparent 55%),
     linear-gradient(170deg, #0d0320, #1e0a45 55%, #0d0320);
 }
 
@@ -23,7 +23,7 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
-  opacity: 0.35;
+  opacity: 0.3;
 }
 .glow-one {
   width: 420px; height: 420px;
@@ -32,7 +32,7 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
 }
 .glow-two {
   width: 480px; height: 480px;
-  background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+  background: radial-gradient(circle, #db2777 0%, transparent 70%);
   bottom: -160px; right: -140px;
 }
 
@@ -65,6 +65,7 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   z-index: 1;
 }
 
+/* Card with animated gradient border */
 .celebration-card {
   position: relative;
   z-index: 2;
@@ -72,8 +73,10 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   padding: clamp(28px, 5vw, 52px) clamp(18px, 5vw, 48px);
   text-align: center;
   border-radius: 28px;
-  border: 1px solid rgba(216, 180, 254, 0.45);
-  background: linear-gradient(145deg, rgba(109, 40, 217, 0.35), rgba(30, 10, 69, 0.9));
+  border: 1px solid transparent;
+  background:
+    linear-gradient(145deg, rgba(109, 40, 217, 0.35), rgba(30, 10, 69, 0.92)) padding-box,
+    linear-gradient(135deg, #f0abfc, #c084fc, #fde68a, #f0abfc) border-box;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), 0 0 50px rgba(168, 85, 247, 0.25);
   animation: cardIn 1s cubic-bezier(.2, .9, .3, 1) both;
 }
@@ -97,7 +100,7 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   width: min(60%, 300px);
   height: 1px;
   margin: 22px auto;
-  background: linear-gradient(90deg, transparent, #c084fc, #f5d0fe, #c084fc, transparent);
+  background: linear-gradient(90deg, transparent, #c084fc, #fde68a, #c084fc, transparent);
 }
 
 .greeting {
@@ -138,6 +141,7 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   font-weight: 800;
   line-height: 1.3;
   color: #faf5ff;
+  text-shadow: 0 0 18px rgba(240, 171, 252, 0.6);
   animation: fadeUp 0.8s ease-out 0.8s both;
 }
 
@@ -160,10 +164,11 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   animation: fadeUp 0.8s ease-out 1.4s both;
 }
 
-/* Big friendly button */
 .celebrate-btn {
+  position: relative;
+  overflow: hidden;
   margin-top: 24px;
-  padding: 14px 28px;
+  padding: 14px 30px;
   border: none;
   border-radius: 999px;
   font-family: 'Poppins', sans-serif;
@@ -173,13 +178,15 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   cursor: pointer;
   background: linear-gradient(90deg, #c026d3, #7c3aed, #db2777);
   box-shadow: 0 8px 24px rgba(192, 38, 211, 0.4);
-  transition: transform 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   animation: fadeUp 0.8s ease-out 1.7s both;
 }
-.celebrate-btn:hover { transform: translateY(-2px) scale(1.03); }
+.celebrate-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 30px rgba(192, 38, 211, 0.55);
+}
 .celebrate-btn:active { transform: scale(0.96); }
 
-/* Hidden secret line, fades in after first tap */
 .secret {
   margin-top: 18px;
   font-size: clamp(14px, 2.2vw, 17px);
@@ -189,10 +196,7 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   transform: translateY(10px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.secret.show {
-  opacity: 1;
-  transform: translateY(0);
-}
+.secret.show { opacity: 1; transform: translateY(0); }
 
 .footer-text {
   margin-top: 24px;
@@ -212,9 +216,12 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   margin-top: 6px;
   font-size: 13px;
   color: #c4b5fd;
+  max-width: 450px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.8;
 }
 
-/* Emoji that floats up on each tap */
 .floater {
   position: fixed;
   font-size: 30px;
@@ -233,9 +240,93 @@ body { font-family: 'Poppins', sans-serif; color: #fff; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Countdown */
+.countdown-wrapper {
+  width: min(100%, 490px);
+  margin: 20px auto 25px;
+  padding: 22px 16px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid rgba(240, 171, 252, 0.5);
+  background: linear-gradient(135deg, rgba(192, 38, 211, 0.18), rgba(124, 58, 237, 0.24), rgba(30, 10, 69, 0.75));
+  box-shadow: 0 10px 35px rgba(192, 38, 211, 0.18), inset 0 0 25px rgba(255, 255, 255, 0.035);
+  animation: countdownAppear 0.8s ease-out both;
+}
+@keyframes countdownAppear {
+  from { opacity: 0; transform: translateY(15px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.countdown-heading {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(13px, 2.5vw, 17px);
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #fde68a;
+  text-shadow: 0 0 15px rgba(253, 230, 138, 0.45);
+}
+.countdown-subtitle {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #e9d5ff;
+}
+.countdown-timer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 17px);
+  margin: 20px auto;
+}
+.time-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(65px, 15vw, 90px);
+  height: clamp(72px, 17vw, 95px);
+  border-radius: 14px;
+  border: 1px solid rgba(240, 171, 252, 0.4);
+  background: rgba(13, 3, 32, 0.65);
+}
+.time-number {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(27px, 6vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fde68a;
+  font-variant-numeric: tabular-nums;
+}
+.time-label {
+  margin-top: 5px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #d8b4fe;
+}
+.time-colon {
+  font-family: 'Cinzel', serif;
+  font-size: 30px;
+  font-weight: 800;
+  color: #f0abfc;
+  animation: colonBlink 1s steps(2, start) infinite;
+}
+@keyframes colonBlink {
+  to { opacity: 0.3; }
+}
+.countdown-bottom {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #e9d5ff;
+}
+
 @media (max-width: 480px) {
   .celebration-card { padding: 28px 16px; border-radius: 22px; }
   .year { font-size: clamp(80px, 24vw, 110px); }
+  .crown-row { gap: 14px; }
+  .countdown-wrapper { padding: 19px 10px; border-radius: 16px; margin: 18px auto 22px; }
+  .countdown-timer { gap: 7px; }
+  .time-box { border-radius: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
