@@ -1,16 +1,15 @@
 {
   "files": {
-    "main.css": "/Happy-New-Year/static/css/main.0b62605b.css",
-    "main.js": "/Happy-New-Year/static/js/main.45d38045.js",
+    "main.css": "/Happy-New-Year/static/css/main.4d2a4b58.css",
+    "main.js": "/Happy-New-Year/static/js/main.e2998ace.js",
     "static/js/453.2285b4d4.chunk.js": "/Happy-New-Year/static/js/453.2285b4d4.chunk.js",
-    "static/media/img2.png": "/Happy-New-Year/static/media/img2.8719c8e5dc121ec5e821.png",
     "index.html": "/Happy-New-Year/index.html",
-    "main.0b62605b.css.map": "/Happy-New-Year/static/css/main.0b62605b.css.map",
-    "main.45d38045.js.map": "/Happy-New-Year/static/js/main.45d38045.js.map",
+    "main.4d2a4b58.css.map": "/Happy-New-Year/static/css/main.4d2a4b58.css.map",
+    "main.e2998ace.js.map": "/Happy-New-Year/static/js/main.e2998ace.js.map",
     "453.2285b4d4.chunk.js.map": "/Happy-New-Year/static/js/453.2285b4d4.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.0b62605b.css",
-    "static/js/main.45d38045.js"
+    "static/css/main.4d2a4b58.css",
+    "static/js/main.e2998ace.js"
   ]
 }
