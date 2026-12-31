@@ -24,7 +24,7 @@ function App() {
   const [floaters, setFloaters] = useState([]);
 
   const now = new Date();
-  const currentYear = now.getFullYear() + (now.getMonth() === 11 ? 1 : 0);
+  const currentYear = now.getFullYear();
 
   // Light confetti canvas: runs only while the tab is visible
   useEffect(() => {
